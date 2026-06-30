@@ -250,6 +250,7 @@ body {
 }
 
 .cta-button {
+    display: inline-block;
     padding: 1rem 2.5rem;
     font-size: 1.1rem;
     font-weight: bold;
@@ -258,6 +259,7 @@ body {
     border: none;
     border-radius: 0.5rem;
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
@@ -433,6 +435,75 @@ body {
     line-height: 1.6;
     display: block;
     flex-grow: 1;
+}
+
+/* Home Delivery Section */
+.delivery-section {
+    padding: 8% 2%;
+    background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+}
+
+.delivery-card {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    padding: 3%;
+    border-radius: 1rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    color: white;
+}
+
+.delivery-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.delivery-info p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    opacity: 0.95;
+}
+
+.delivery-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.delivery-list li {
+    padding: 0.5rem 0 0.5rem 1.2rem;
+    position: relative;
+}
+
+.delivery-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #ffe259;
+    font-weight: bold;
+}
+
+.delivery-cta {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 1.5rem;
+    border-radius: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.delivery-cta p {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.delivery-button {
+    background: white;
+    color: #764ba2;
+    text-align: center;
 }
 
 /* WhatsApp Section */
@@ -644,6 +715,10 @@ body {
 
     .section-title {
         font-size: 1.8rem;
+    }
+
+    .delivery-card {
+        grid-template-columns: 1fr;
     }
 }
 
