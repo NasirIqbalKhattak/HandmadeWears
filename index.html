@@ -3,277 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>N-Fatima Clothes - Online Clothing Shop</title>
+    <meta name="description" content="Handmade Wears offers elegant artisanal fashion, handmade dresses, shawls, and bedsheets.">
+    <title>Handmade Wears | Elegant Artisanal Fashion</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <div class="logo-container">
-                <svg class="logo-svg" viewBox="0 0 200 60" width="60" height="60">
-                    <defs>
-                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
-                        </linearGradient>
-                    </defs>
-                    <rect width="200" height="60" rx="10" fill="url(#logoGrad)"/>
-                    <text x="100" y="45" font-size="32" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial">N-F</text>
-                </svg>
-                <div class="logo-text">
-                    <div class="logo-main">N-Fatima</div>
-                    <div class="logo-urdu">ن-فاطمہ</div>
-                </div>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#baby-sets">Baby Sets</a></li>
-                <li><a href="#baby-clothes">Baby Clothes</a></li>
-                <li><a href="#girl-clothes">Girl Clothes</a></li>
-                <li><a href="#delivery">Home Delivery</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+    <div class="top-banner">
+        <p>Note: The displayed items are sample designs. Custom orders are made to your choice! For further details or custom design requests, contact us on WhatsApp.</p>
+    </div>
+
+    <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Handmade Wears home">
+            <span class="brand-mark">HW</span>
+            <span>Handmade Wears</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#girls-dresses">Girls' Dresses</a></li>
+            <li><a href="#baby-dresses">Baby Dresses</a></li>
+            <li><a href="#baby-sets">Baby Sets</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
 
-    <!-- Hero Section with Slider -->
-    <section class="hero-section" id="home">
-        <div class="slider-container">
-            <div class="slider">
-                <img src="Baby-set_3.jpeg" alt="Baby set collection">
-                <img src="Baby-dress_1.png" alt="Baby dress collection">
-                <img src="girl-dress_3.png" alt="Girl dress collection">
+    <main>
+        <section class="hero" id="home">
+            <div class="slider" aria-label="Featured handmade designs">
+                <div class="slide active first-slide"><img src="girl-dress_4.png" alt="Elegant girls' dress"></div>
+                <div class="slide"><img src="Baby-dress_1.png" alt="Elegant baby dress"></div>
+                <div class="slide"><img src="Baby-set_3.jpeg" alt="Elegant baby set"></div>
+                <button class="slider-button previous" type="button" aria-label="Previous slide">&#10094;</button>
+                <button class="slider-button next" type="button" aria-label="Next slide">&#10095;</button>
+                <div class="slider-dots" aria-label="Choose slide"></div>
             </div>
-            <button class="slider-btn prev" onclick="prevSlide()">&#10094;</button>
-            <button class="slider-btn next" onclick="nextSlide()">&#10095;</button>
-        </div>
-        <div class="hero-content">
-            <h1 class="hero-title">Welcome to N-Fatima Clothes</h1>
-            <p class="hero-subtitle">ن فاطمہ کپڑوں میں خوش آمدید</p>
-            <p class="hero-message">Discover the perfect blend of comfort and style with our curated collection of premium clothing for babies and girls. We bring you fashionable, high-quality apparel designed to make your little ones feel confident and beautiful every single day.</p>
-            <a class="cta-button" href="https://wa.me/+923439128389" target="_blank" rel="noopener noreferrer">Shop Now</a>
-        </div>
-    </section>
-
-    <section class="category-preview">
-        <div class="container preview-grid">
-            <a class="preview-card" href="#baby-sets">
-                <h3>Baby Sets</h3>
-                <p>Comfortable matching sets for everyday charm.</p>
-            </a>
-            <a class="preview-card" href="#baby-clothes">
-                <h3>Baby Dresses</h3>
-                <p>Soft and elegant dresses for little ones.</p>
-            </a>
-            <a class="preview-card" href="#girl-clothes">
-                <h3>Girl Dresses</h3>
-                <p>Stylish dresses made for play and celebration.</p>
-            </a>
-        </div>
-    </section>
-
-    <!-- Our Creations Section -->
-    <section class="creations-section" id="creations">
-        <div class="container">
-            <h2 class="section-title">Our Creations <span class="urdu-title">ہماری تخلیقات</span></h2>
-            <div class="creations-grid">
-                <div class="creation-box">
-                    <h3>Premium Quality <span class="urdu-text">(بہترین معیار)</span></h3>
-                    <p>We pride ourselves on selecting only the finest materials that are soft, durable, and safe for your baby's delicate skin. Every piece is crafted with meticulous attention to detail and quality assurance.</p>
-                </div>
-                <div class="creation-box">
-                    <h3>Stylish Designs <span class="urdu-text">(اسٹائل دار ڈیزائن)</span></h3>
-                    <p>Our design team creates unique, trendy pieces that blend traditional aesthetics with modern fashion. Each collection reflects current trends while maintaining timeless appeal that parents and children adore.</p>
-                </div>
-                <div class="creation-box">
-                    <h3>Affordable Prices <span class="urdu-text">(فروری قیمتیں)</span></h3>
-                    <p>Quality doesn't have to break the bank. We provide premium clothing at competitive prices, making it accessible for every family to dress their children in beautiful, comfortable outfits without compromising quality.</p>
-                </div>
-                <div class="creation-box">
-                    <h3>Hand Made Products <span class="urdu-text">(دستی مصنوعات)</span> <span class="pashto-text">(په لاس جوړ محصولات)</span></h3>
-                    <p>All our products are hand made with love and care, ensuring the highest quality and unique craftsmanship in every piece we create.</p>
-                    <p class="translation-text">ہمارے تمام مصنوعات دستی بنائی گئی ہیں، محبت اور دیکھ بھال کے ساتھ، ہر ٹکڑے میں اعلیٰ ترین معیار اور منفرد کاریگری کو یقینی بناتے ہوئے۔</p>
-                    <p class="translation-text pashto">زموږ ټول محصولات په لاس جوړ شوي دي، د مینې او پاملرنې سره، په هر ټوټه کې چې موږ جوړوو کې تر ټولو لوړ کیفیت او ځانګړې صنعت کاري ډاډمن کړو.</p>
-                </div>
+            <div class="hero-content">
+                <div class="delivery-badge">Free Delivery</div>
+                <p class="eyebrow">Handcrafted with care</p>
+                <h1>Handmade Wears</h1>
+                <p class="hero-tagline">Elegant Artisanal Fashion</p>
+                <p>Thoughtfully crafted dresses and handmade collections designed around comfort, beauty, and your personal choice.</p>
+                <a class="button button-primary" href="https://wa.me/923359905631" target="_blank" rel="noopener noreferrer">Request a Custom Design</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Baby Sets Section -->
-    <section class="products-section" id="baby-sets">
-        <div class="container">
-            <h2 class="section-title">Baby Sets <span class="urdu-title">بیبی سیٹس</span></h2>
-            <div class="products-grid">
-                <div class="product-box">
-                    <img src="baby-set_1.jpeg" alt="Baby Set">
-                    <h3>Baby Set (White)</h3>
-                    <p>Rs: 2,700</p>
-                    <span class="product-desc">Matching top and shorts set in comfortable breathable fabric.</span>
-                </div>
-                <div class="product-box">
-                    <img src="baby-set_2.jpeg" alt="Striped Baby Romper">
-                    <h3>Baby Set (White)</h3>
-                    <p>Rs: 2,800</p>
-                    <span class="product-desc">A beautiful white baby set made with high-quality materials.</span>
-                </div>
-                <div class="product-box">
-                    <img src="Baby-set_3.jpeg" alt="Baby Set">
-                    <h3>Baby Set (White)</h3>
-                    <p>Rs: 2,900</p>
-                    <span class="product-desc">Soft pastel-colored set with minimalist modern design.</span>
-                </div>
-                <div class="product-box">
-                    <img src="baby-set_4.jpeg" alt="Baby Set">
-                    <h3>Baby Set (blue)</h3>
-                    <p>Rs: 2,800</p>
-                    <span class="product-desc">A beautiful blue baby set made with high-quality materials.</span>
-                </div>
-               
-                
+        <section class="gallery-section" id="girls-dresses">
+            <div class="section-heading">
+                <p class="eyebrow">Sample Collection</p>
+                <h2>Girls' Dresses</h2>
             </div>
-        </div>
-    </section>
+            <div class="gallery-grid">
+                <article class="product-card">
+                    <img src="girl-dress_3.png" alt="Girls' dress sample one" loading="lazy">
+                    <p>PKR 5,899</p>
+                </article>
+                <article class="product-card">
+                    <img src="girl-dress_4.png" alt="Girls' dress sample two" loading="lazy">
+                    <p>PKR 5,399</p>
+                </article>
+            </div>
+        </section>
 
-    <!-- Baby Clothes Section -->
-    <section class="products-section" id="baby-clothes">
-        <div class="container">
-            <h2 class="section-title">Baby Clothes <span class="urdu-title">بیبی کپڑے</span></h2>
-            <div class="products-grid">
-                <div class="product-box">
-                    <img src="Baby-dress_1.png" alt="Baby Pink Dress">
-                    <h3>Baby white Dress</h3>
-                    <p>Rs: 2,100</p>
-                    <span class="product-desc">Soft cotton dress perfect for everyday wear and special occasions.</span>
-                </div>
-                <div class="product-box">
-                    <img src="baby-dress_2.png" alt="Baby Comfort Pants">
-                    <h3>Baby dress (silver)</h3>
-                    <p>Rs: 2,000</p>
-                    <span class="product-desc">Elegant silver dress with a comfortable fit for all-day wear.</span>
-                </div>
-                <div class="product-box">
-                    <img src="baby-dress_3.jpeg" alt="Baby Graphic Shirt">
-                    <h3>Baby dress (red)</h3>
-                    <p>Rs: 2,000</p>
-                    <span class="product-desc">A beautiful red dress for babies made with high-quality materials.</span>
-                </div>
-                <div class="product-box">
-                    <img src="baby-dress_4.png" alt="Baby Cute Dress">
-                    <h3>Baby Cute Dress</h3>
-                    <p>Rs: 2,000</p>
-                    <span class="product-desc">Playful baby dress with comfortable fit.</span>
-                </div>
-              
-              
+        <section class="gallery-section" id="baby-dresses">
+            <div class="section-heading">
+                <p class="eyebrow">Little Looks</p>
+                <h2>Baby Dresses</h2>
             </div>
-        </div>
-    </section>
+            <div class="gallery-grid">
+                <article class="product-card">
+                    <img src="Baby-dress_1.png" alt="Baby dress sample one" loading="lazy">
+                    <p>PKR 3,599</p>
+                </article>
+                <article class="product-card">
+                    <img src="baby-dress_2.png" alt="Baby dress sample two" loading="lazy">
+                    <p>PKR 3,299</p>
+                </article>
+            </div>
+        </section>
 
-    <!-- Girl Clothes Section -->
-    <section class="products-section" id="girl-clothes">
-        <div class="container">
-            <h2 class="section-title">Girl Clothes <span class="urdu-title">لڑکیوں کے کپڑے</span></h2>
-            <div class="products-grid">
-                <div class="product-box">
-                    <img src="girl-dress_1.png" alt="Girl Floral Dress">
-                    <h3>Girl dress (gray)</h3>
-                    <p>Rs: 3,000</p>
-                    <span class="product-desc">Elegant floral-patterned dress with playful design and comfort.</span>
-                </div>
-                <div class="product-box">
-                    <img src="girl-dress_2.png" alt="Girl Purple Top">
-                    <h3>Girl dress (green)</h3>
-                    <p>Rs: 3,000</p>
-                    <span class="product-desc">Vibrant green top with comfortable fit for active play.</span>
-                </div>
-                <div class="product-box">
-                    <img src="girl-dress_3.png" alt="Girl Star Jacket">
-                    <h3>Girl dress (red)</h3>
-                    <p>Rs: 3,000</p>
-                    <span class="product-desc">A beautiful red dress made with white threads and elegant design.</span>
-                </div>
-                <div class="product-box">
-                    <img src="girl-dress_4.png" alt="Girl Rainbow Skirt">
-                    <h3>Girl dress (red)</h3>
-                    <p>Rs: 3,400</p>
-                    <span class="product-desc">A beautiful red dress made with colorful threads and elegant design.</span>
-                </div>
-              
-              
-              
+        <section class="gallery-section" id="baby-sets">
+            <div class="section-heading">
+                <p class="eyebrow">Coordinated Comfort</p>
+                <h2>Baby Sets</h2>
             </div>
-        </div>
-    </section>
+            <div class="gallery-grid">
+                <article class="product-card">
+                    <img src="baby-set_1.jpeg" alt="Baby set sample one" loading="lazy">
+                    <p>PKR 4,399</p>
+                </article>
+                <article class="product-card">
+                    <img src="baby-set_2.jpeg" alt="Baby set sample two" loading="lazy">
+                    <p>PKR 4,899</p>
+                </article>
+            </div>
+        </section>
 
-    <!-- Home Delivery Section -->
-    <section class="delivery-section" id="delivery">
-        <div class="container">
-            <h2 class="section-title">Home Delivery <span class="urdu-title">ہوم ڈیلیوری</span></h2>
-            <div class="delivery-card">
-                <div class="delivery-info">
-                    <h3>Fast and reliable delivery right to your doorstep</h3>
-                    <p>Enjoy convenient home delivery for your favorite baby and girls' clothing. We make ordering simple, safe, and stress-free from anywhere.</p>
-                    <ul class="delivery-list">
-                        <li>Quick delivery in selected areas</li>
-                        <li>Secure and neat packaging for every order</li>
-                        <li>Easy WhatsApp support for order updates</li>
-                    </ul>
-                </div>
-                <div class="delivery-cta">
-                    <p>Place your order now and enjoy smooth doorstep delivery.</p>
-                    <a class="cta-button delivery-button" href="https://wa.me/+923439128389" target="_blank" rel="noopener noreferrer">Order by WhatsApp</a>
-                </div>
+        <section class="offers-section" id="offers">
+            <div class="section-heading light-heading">
+                <p class="eyebrow">Special Offers & Additional Services</p>
+                <h2>Artisan Home & Fashion Pieces</h2>
             </div>
-        </div>
-    </section>
+            <div class="offer-grid">
+                <article class="offer-card">
+                    <span class="offer-icon" aria-hidden="true">01</span>
+                    <h3>Hand-Decorated High-Quality Shawls</h3>
+                    <p>Elegant shawls finished with thoughtful artisan details.</p>
+                </article>
+                <article class="offer-card">
+                    <span class="offer-icon" aria-hidden="true">02</span>
+                    <h3>Artisan Bedsheets</h3>
+                    <p>Distinctive, finely crafted bedsheets for a refined home.</p>
+                </article>
+            </div>
+        </section>
 
-    <!-- WhatsApp Contact Section -->
-    <section class="whatsapp-section" id="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Us Via WhatsApp <span class="urdu-title">واٹس ایپ پر ہمسے رابطہ کریں</span></h2>
-            <p class="contact-description">Have any questions about our products? Reach out to us on WhatsApp for quick support and assistance!</p>
-            <div class="whatsapp-cards">
-                <div class="whatsapp-card">
-                    <div class="whatsapp-logo">���</div>
-                    <h3>Customer Support <span class="urdu-badge">گاہک سہائتا</span></h3>
-                    <p>For product inquiries and orders</p>
-                    <a href="https://wa.me/+923439128389" target="_blank" class="whatsapp-btn">
-                        <span class="wa-icon">📱</span>
-                        +92 343 9128389
-                    </a>
-                </div>
-                <div class="whatsapp-card">
-                    <div class="whatsapp-logo">💬</div>
-                    <h3>Sales Support <span class="urdu-badge">فروخت سہائتا</span></h3>
-                    <p>For special deals and information</p>
-                    <a href="https://wa.me/+923158088949" target="_blank" class="whatsapp-btn">
-                        <span class="wa-icon">���</span>
-                        +92 315 8088949
-                    </a>
-                </div>
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <p class="eyebrow">About Us</p>
+                <h2>Handmade Beauty, Made for You</h2>
+                <p>We create and curate handmade fashion with a focus on premium quality, comfort, and distinctive design. Each piece reflects meticulous craftsmanship and personal attention.</p>
+                <p>Our collections blend timeless style with modern elegance, offering affordable, beautifully finished items made with care for children and families.</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <p>&copy; 2026 N-Fatima Clothes. All rights reserved.</p>
-            <p class="footer-urdu">© 2026 ن-فاطمہ کپڑے۔ تمام حقوق محفوظ ہیں۔</p>
-            <div class="footer-developer">
-                <p>Developer Portfolio:</p>
-                <a href="https://nasiriqbalkhattak.github.io/nasir-portfolio" target="_blank" class="developer-link">
-                    <img src="profile-2.jpg" alt="Developer Logo" class="dev-logo">
-                    <span>Visit My Portfolio</span>
-                </a>
+        <section class="contact-section" id="contact">
+            <div>
+                <p class="eyebrow">Place Your Order</p>
+                <h2>Let Us Create Your Perfect Design</h2>
+                <p>Contact us for custom sizes, colors, designs, and order details.</p>
             </div>
-        </div>
+            <div class="contact-actions">
+                <a class="button button-primary" href="https://wa.me/923359905631" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                <a class="phone-link" href="tel:+923359905631">+92 3359905631</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Handmade Wears. All rights reserved.</p>
+        <a href="https://nasiriqbalkhattak.github.io/nasir-portfolio" target="_blank" rel="noopener noreferrer">Developer Portfolio</a>
     </footer>
 
     <script src="script.js"></script>

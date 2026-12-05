@@ -1,160 +1,56 @@
-// Slider Variables
+const slider = document.querySelector(".slider");
+const slides = Array.from(document.querySelectorAll(".slide"));
+const dotsContainer = document.querySelector(".slider-dots");
 let currentSlide = 0;
-const slides = document.querySelectorAll('.slider img');
-const totalSlides = slides.length;
-let autoSlideInterval;
+let timer;
 
-// Initialize slider
-function initSlider() {
-    updateSlider();
-    autoSlide();
-}
+slides.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+    dot.addEventListener("click", () => showSlide(index));
+    dotsContainer.appendChild(dot);
+});
 
-// Update slider display
-function updateSlider() {
-    const slider = document.querySelector('.slider');
-    const offset = currentSlide * -100;
-    
-    if (window.innerWidth <= 480) {
-        // Vertical sliding on mobile
-        slider.style.transform = `translateY(${offset}%)`;
-    } else {
-        // Horizontal sliding on desktop
-        slider.style.transform = `translateX(${offset}%)`;
-    }
-}
-
-// Next slide
-function nextSlide() {
-    currentSlide = (currentSlide + 1) % totalSlides;
-    updateSlider();
-    resetAutoSlide();
-}
-
-// Previous slide
-function prevSlide() {
-    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-    updateSlider();
-    resetAutoSlide();
-}
-
-// Auto slide
-function autoSlide() {
-    autoSlideInterval = setInterval(() => {
-        nextSlide();
-    }, 5000);
-}
-
-// Reset auto slide timer
-function resetAutoSlide() {
-    clearInterval(autoSlideInterval);
-    autoSlide();
-}
-
-// Touch/Swipe support for slider
-let touchStartX = 0;
-let touchStartY = 0;
-
-const sliderContainer = document.querySelector('.slider-container');
-if (sliderContainer) {
-    sliderContainer.addEventListener('touchstart', (e) => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
+function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === currentSlide);
     });
-
-    sliderContainer.addEventListener('touchend', (e) => {
-        let touchEndX = e.changedTouches[0].clientX;
-        let touchEndY = e.changedTouches[0].clientY;
-        
-        let deltaX = touchEndX - touchStartX;
-        let deltaY = touchEndY - touchStartY;
-        
-        if (Math.abs(deltaX) > Math.abs(deltaY)) {
-            // Horizontal swipe
-            if (deltaX > 50) {
-                prevSlide();
-            } else if (deltaX < -50) {
-                nextSlide();
-            }
-        } else {
-            // Vertical swipe
-            if (deltaY > 50) {
-                prevSlide();
-            } else if (deltaY < -50) {
-                nextSlide();
-            }
-        }
+    Array.from(dotsContainer.children).forEach((dot, dotIndex) => {
+        dot.classList.toggle("active", dotIndex === currentSlide);
     });
 }
 
-// Hamburger Menu Toggle
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
-    });
+function restartTimer() {
+    window.clearInterval(timer);
+    timer = window.setInterval(() => showSlide(currentSlide + 1), 5000);
 }
 
-// Close mobile menu when a link is clicked
-if (navLinks) {
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-        });
-    });
-}
+document.querySelector(".previous").addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+    restartTimer();
+});
 
-// Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href !== '#') {
-            e.preventDefault();
-            const element = document.querySelector(href);
-            if (element) {
-                element.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
+document.querySelector(".next").addEventListener("click", () => {
+    showSlide(currentSlide + 1);
+    restartTimer();
+});
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+});
+
+navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
     });
 });
 
-// Intersection Observer for fade-in animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Observe all product boxes, creation boxes, and cards
-document.querySelectorAll('.product-box, .creation-box, .whatsapp-card').forEach(element => {
-    element.style.opacity = '0';
-    element.style.transform = 'translateY(20px)';
-    element.style.transition = 'all 0.6s ease';
-    observer.observe(element);
-});
-
-// Handle window resize for slider responsiveness
-window.addEventListener('resize', () => {
-    updateSlider();
-});
-
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', () => {
-    initSlider();
-});
+showSlide(0);
+restartTimer();
